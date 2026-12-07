@@ -23,6 +23,7 @@ portfolio/
 │   ├── field.js          # hero line field (pointer-reactive canvas)
 │   └── clock.js          # live local time
 ├── content/
-│   └── projects.js       # project data (edit this, not the HTML)
+│   ├── projects.js       # project data (edit this, not the HTML); planned: true = dashed
+│   └── journey.js        # build log: experience & education
 └── assets/               # profile photo, icon, share image; signature is inlined in index.html
 ```

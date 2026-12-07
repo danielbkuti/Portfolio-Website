@@ -1,4 +1,5 @@
 import { projects } from "../content/projects.js";
+import { journey } from "../content/journey.js";
 import { initField } from "./field.js";
 import { initClock } from "./clock.js";
 
@@ -13,9 +14,9 @@ function renderIndex(list) {
   if (!ol) return;
 
   ol.innerHTML = list.map((p, i) => `
-    <li class="index__row">
+    <li class="index__row${p.planned ? " is-planned" : ""}">
       <${p.href ? "a" : "div"} class="index__link"${p.href ? ` href="${p.href}" target="_blank" rel="noopener"` : ' tabindex="0"'}>
-        <span class="index__num">${String(i + 1).padStart(2, "0")}</span>
+        <span class="index__num">${p.planned ? "+" : String(i + 1).padStart(2, "0")}</span>
         <span class="index__title">${p.title}</span>
         <span class="index__meta"><span>${p.role}</span><span>${p.year}</span></span>
         <div class="index__detail">
@@ -25,10 +26,28 @@ function renderIndex(list) {
       </${p.href ? "a" : "div"}>
     </li>`).join("");
 
-  if (count) count.textContent = `${String(list.length).padStart(2, "0")} projects`;
+  const built = list.filter((p) => !p.planned).length;
+  if (count) count.textContent = `${String(built).padStart(2, "0")} blocks laid`;
+}
+
+function renderLog(list) {
+  const ol = document.querySelector("[data-log]");
+  if (!ol) return;
+  if (!list.length) { ol.closest("section").hidden = true; return; }
+  ol.innerHTML = list.map((e) => `
+    <li class="log__entry${e.placeholder ? " is-planned" : ""}">
+      <p class="log__when">${e.when}</p>
+      <div class="log__card">
+        <p class="log__kind">${e.kind === "education" ? "Education" : "Experience"}</p>
+        <h3 class="log__title">${e.title}</h3>
+        <p class="log__place">${e.place}</p>
+        ${e.note ? `<p class="log__note">${e.note}</p>` : ""}
+      </div>
+    </li>`).join("");
 }
 
 renderIndex(projects);
+renderLog(journey);
 
 const field = document.querySelector(".hero__field");
 if (field) initField(field);

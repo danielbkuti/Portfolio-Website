@@ -144,6 +144,21 @@
   border-radius: calc(var(--radius) * 2);
   box-shadow: var(--shadow-lg);
 }
+/* Faded portrait on the yellow: greyscale, multiplied into the panel, fading out to the left */
+.hero__photo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(58%, 760px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 20%;
+  mix-blend-mode: multiply;
+  opacity: var(--hero-photo-opacity, 0.28);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  pointer-events: none;
+}
 .hero__field {
   position: absolute;
   inset: 0;
@@ -485,6 +500,13 @@
   .hero { padding-block: var(--s-6) var(--s-8); }
   .hero__panel { min-height: calc(100svh - 72px - var(--s-16)); }
   .hero__hint { display: none; }
+  .hero__photo {
+    width: 100%;
+    object-position: 60% 15%;
+    --hero-photo-opacity: 0.18;
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 75%);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent 75%);
+  }
   .hero__actions .btn { flex: 1 1 100%; }
   .section { padding-block: var(--s-12); }
   .section__head { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
@@ -505,3 +527,184 @@
 
 /* Jumps from the nav land below the sticky bar */
 section[id], footer[id] { scroll-margin-top: 80px; }
+
+/* ---------- Section intro ---------- */
+.section__intro {
+  max-width: 52ch;
+  margin: calc(-1 * var(--s-4)) 0 var(--s-8);
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---------- Foundations: four stones, laid like a course of bricks ---------- */
+.stones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-6);
+  counter-reset: stone;
+}
+.stone {
+  counter-increment: stone;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-6);
+  background: var(--card);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+/* every other stone sits half a course lower, like bricks in a wall */
+.stone:nth-child(even) { margin-top: var(--s-12); }
+.stone:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-lg); }
+.stone::after {
+  content: "0" counter(stone);
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--muted);
+}
+.stone__letter {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: var(--s-2);
+  border: var(--border) solid #1c293c;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #1c293c;
+  font-size: 2rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #1c293c;
+}
+.stone:nth-child(2) .stone__letter { background: var(--secondary); color: #fff; }
+.stone:nth-child(3) .stone__letter { background: #fff; }
+.stone:nth-child(4) .stone__letter { background: #16a34a; color: #fff; }
+.stone__name {
+  font-size: var(--step-2);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.stone__ask {
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.stone__ask::before { content: "Q. "; color: var(--secondary); font-weight: 800; }
+.stone__body { color: var(--muted); font-weight: 500; line-height: 1.5; }
+
+/* ---------- Planned: dashed outline, not built yet ---------- */
+.is-planned .index__link,
+.is-planned .log__card {
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, var(--secondary) 7%, transparent) 10px 20px), var(--paper);
+  border-style: dashed;
+  box-shadow: none;
+}
+.is-planned .index__link:hover,
+.is-planned .index__link:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+  transform: none;
+  box-shadow: var(--shadow-sm);
+  --line: var(--ink);
+}
+.is-planned .index__link:hover .index__detail { color: var(--muted); }
+.is-planned .index__title { color: var(--secondary); }
+.is-planned .index__num { border-style: dashed; font-weight: 900; }
+
+/* ---------- Build log: a timeline of blocks ---------- */
+.log {
+  display: grid;
+  gap: var(--s-6);
+  position: relative;
+}
+.log__entry {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+.log__when {
+  padding-top: var(--s-6);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.log__card {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-6);
+  background: var(--card);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.log__kind {
+  justify-self: start;
+  margin-bottom: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.log__title { font-size: var(--step-1); font-weight: 900; letter-spacing: -0.02em; }
+.log__place { font-weight: 600; }
+.log__note { color: var(--muted); padding-top: var(--s-2); }
+.is-planned .log__title,
+.is-planned .log__place,
+.is-planned .log__note { color: var(--muted); }
+
+/* ---------- About text and contact lead ---------- */
+.about__text {
+  grid-column: 1 / span 7;
+  display: grid;
+  gap: var(--s-6);
+  align-content: start;
+}
+.about__text .about__lead { grid-column: auto; }
+.about__text > p:not(.about__lead) {
+  max-width: 54ch;
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.contact__lead {
+  max-width: 40ch;
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  .stones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stone:nth-child(even) { margin-top: 0; }
+}
+@media (max-width: 900px) {
+  .about__text { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .stones { grid-template-columns: minmax(0, 1fr); }
+  .log__entry { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .log__when { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stone { transition: none; }
+}

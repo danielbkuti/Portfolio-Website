@@ -37,4 +37,15 @@ export const projects = [
     tags: ["Python", "Jupyter", "Pandas"],
     href: "https://github.com/danielbkuti/Soccer_Analysis",
   },
+  // Planned blocks show as dashed outlines: on the blueprint, not built yet.
+  {
+    title: "Next block: AI engineering",
+    year: "Next",
+    role: "On the blueprint",
+    summary:
+      "Intelligent, interactive, meaningful software, wrapped in designs that are my own. The next part of Rome.",
+    tags: ["AI", "Machine learning", "Design"],
+    href: null,
+    planned: true,
+  },
 ];
