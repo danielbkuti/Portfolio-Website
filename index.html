@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Selected work by Your Name.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="scripts/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="bar">
+    <a class="bar__name" href="/">Your Name</a>
+    <nav class="bar__nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="bar__meta"><span class="dot" aria-hidden="true"></span><span data-clock>--:--</span></p>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__field" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="eyebrow">Designer &amp; Engineer — Portfolio 2026</p>
+        <h1 id="hero-title" class="hero__title">
+          <span>Building quiet</span>
+          <span>things that <em>work</em></span>
+        </h1>
+        <p class="hero__lede">
+          A one-sentence positioning statement goes here: who you help, what you make,
+          and the point of view that makes your work yours.
+        </p>
+      </div>
+      <p class="hero__hint" aria-hidden="true">Move your cursor — scroll for work ↓</p>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <header class="section__head">
+        <h2 id="work-title" class="section__title">Selected work</h2>
+        <p class="section__count" data-count></p>
+      </header>
+      <ol class="index" data-index></ol>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <header class="section__head">
+        <h2 id="about-title" class="section__title">About</h2>
+      </header>
+      <div class="about__body" data-reveal>
+        <p class="about__lead">
+          Two or three sentences about how you work. Lead with a belief, not a résumé.
+        </p>
+        <dl class="about__facts">
+          <div><dt>Now</dt><dd>What you're working on</dd></div>
+          <div><dt>Before</dt><dd>Where you've been</dd></div>
+          <div><dt>Tools</dt><dd>The few that matter</dd></div>
+          <div><dt>Based</dt><dd>City, Country</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="eyebrow">Contact</h2>
+    <a class="contact__mail" href="mailto:hello@example.com">hello@example.com</a>
+    <ul class="contact__links">
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">GitHub</a></li>
+      <li><a href="#">Read.cv</a></li>
+    </ul>
+    <p class="contact__fine">© <span data-year></span> Your Name</p>
+  </footer>
+</body>
+</html>
