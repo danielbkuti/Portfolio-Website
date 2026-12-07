@@ -4,8 +4,8 @@ import { initClock } from "./clock.js";
 import { initReveal } from "./reveal.js";
 
 const SITE = {
-  timeZone: undefined, // e.g. "Africa/Lagos" — undefined shows the visitor's own time
-  clockLabel: "Local",
+  timeZone: "Africa/Lagos", // undefined would show the visitor's own time
+  clockLabel: "Lagos",
 };
 
 function renderIndex(list) {
