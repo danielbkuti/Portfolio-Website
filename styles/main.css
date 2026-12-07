@@ -20,7 +20,7 @@
 .eyebrow { color: var(--on-primary); }
 
 :focus-visible {
-  outline: 3px solid var(--secondary);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -121,7 +121,7 @@
 .dot {
   width: 8px; height: 8px;
   border-radius: 50%;
-  background: #16a34a; /* success token: "available" */
+  background: var(--status); /* success token: "available" */
   border: 1.5px solid var(--line);
 }
 
@@ -187,10 +187,10 @@
   margin-top: 0.06em;
   background: var(--secondary);
   color: var(--on-secondary);
-  border: var(--border) solid #1c293c;
+  border: var(--border) solid var(--on-primary);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  --line: #1c293c;
+  --line: var(--on-primary);
   transform: rotate(-2deg);
 }
 .hero__lede {
@@ -207,16 +207,16 @@
   animation: rise var(--t-slow) var(--ease) 360ms both;
 }
 /* Buttons on the yellow keep dark borders in both colour schemes */
-.hero__panel .btn { --line: #1c293c; }
-.hero__panel .btn:not(.btn--primary) { background: #ffffff; color: #1c293c; }
+.hero__panel .btn { --line: var(--on-primary); }
+.hero__panel .btn:not(.btn--primary) { background: #ffffff; color: var(--on-primary); }
 
 .hero__hint {
   position: absolute;
   right: clamp(var(--s-6), 5vw, var(--s-16));
   top: clamp(var(--s-6), 5vw, var(--s-16));
-  --line: #1c293c;
+  --line: var(--on-primary);
   background: #ffffff;
-  color: #1c293c;
+  color: var(--on-primary);
 }
 
 /* Entrance: once on load, then still */
@@ -253,7 +253,7 @@
   letter-spacing: -0.04em;
   line-height: 1;
   /* a flat yellow highlighter bar under the lower half of the words */
-  background: linear-gradient(transparent 58%, var(--primary) 58%, var(--primary) 92%, transparent 92%);
+  background: linear-gradient(transparent 58%, var(--highlighter) 58%, var(--highlighter) 92%, transparent 92%);
   padding-inline: 0.06em;
 }
 .section__count { color: var(--ink); }
@@ -350,7 +350,7 @@
 .index__link:hover .index__detail,
 .index__link:focus-visible .index__detail { color: var(--on-primary); }
 .index__link:hover,
-.index__link:focus-visible { --line: #1c293c; }
+.index__link:focus-visible { --line: var(--on-primary); }
 .index__link:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--line); }
 
 @media (hover: none) {
@@ -440,7 +440,7 @@
 }
 .contact__mail:hover { color: #ffffff; }
 .contact__links { display: flex; flex-wrap: wrap; gap: var(--s-4); }
-.contact__links .btn { --line: #1c293c; background: #ffffff; color: #1c293c; }
+.contact__links .btn { --line: var(--on-primary); background: #ffffff; color: var(--on-primary); }
 .contact__fine { color: var(--on-secondary); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -577,17 +577,17 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   width: 3.25rem;
   height: 3.25rem;
   margin-bottom: var(--s-2);
-  border: var(--border) solid #1c293c;
+  border: var(--border) solid var(--on-primary);
   border-radius: var(--radius);
-  background: var(--primary);
-  color: #1c293c;
+  background: var(--tile-1);
+  color: var(--on-tile-1);
   font-size: 2rem;
   font-weight: 900;
-  box-shadow: 3px 3px 0 #1c293c;
+  box-shadow: 3px 3px 0 var(--on-primary);
 }
-.stone:nth-child(2) .stone__letter { background: var(--secondary); color: #fff; }
-.stone:nth-child(3) .stone__letter { background: #fff; }
-.stone:nth-child(4) .stone__letter { background: #16a34a; color: #fff; }
+.stone:nth-child(2) .stone__letter { background: var(--tile-2); color: var(--on-tile-2); }
+.stone:nth-child(3) .stone__letter { background: var(--tile-3); color: var(--on-tile-3); }
+.stone:nth-child(4) .stone__letter { background: var(--tile-4); color: var(--on-tile-4); }
 .stone__name {
   font-size: var(--step-2);
   font-weight: 900;
@@ -623,7 +623,7 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   --line: var(--ink);
 }
 .is-planned .index__link:hover .index__detail { color: var(--muted); }
-.is-planned .index__title { color: var(--secondary); }
+.is-planned .index__title { color: var(--planned); }
 .is-planned .index__num { border-style: dashed; font-weight: 900; }
 
 /* ---------- Build log: a timeline of blocks ---------- */

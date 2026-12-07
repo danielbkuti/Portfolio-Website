@@ -1,21 +1,37 @@
-/* Neobrutalism theme — tokens from the typeui.sh "neobrutalism" guide
-   (.claude/skills/design-system/SKILL.md): primary #FDC800, secondary #432DD7,
-   surface #FBFBF9, text #1C293C, Inter + JetBrains Mono, 4/8/12/16/24/32 spacing. */
+/* Neobrutalism structure, "Blueprint" palette (from blueprint-tokens.css):
+   cyanotype blues with a construction-orange accent. Contrast, light / dark:
+   ink on paper 13.65 / 15.89, muted on paper 8.60 / 11.21, on-primary on primary 11.99,
+   on-secondary on secondary 6.25, primary on secondary 5.14. */
 :root {
   color-scheme: light dark;
 
-  /* Color */
-  --paper: #fbfbf9;        /* page surface */
-  --card: #ffffff;         /* raised surfaces */
-  --ink: #1c293c;          /* text */
-  --line: #1c293c;         /* borders and hard shadows */
-  --muted: #3b4657;        /* secondary text, 9:1 on paper */
-  --rule: rgba(28, 41, 60, 0.16); /* hero line field */
-  --primary: #fdc800;      /* yellow */
-  --on-primary: #1c293c;
-  --secondary: #432dd7;    /* violet */
+  /* Surfaces and text */
+  --paper: #f4f8fb;
+  --card: #ffffff;
+  --ink: #0e2a47;
+  --line: #0e2a47;          /* borders and hard shadows */
+  --muted: #2e4a66;
+  --rule: rgba(14, 42, 71, 0.16); /* hero line field */
+
+  /* Highlight (large areas, "you are here") */
+  --primary: #cdeeff;
+  --on-primary: #0e2a47;    /* also the fixed dark used on light fills in both modes */
+
+  /* Action / accent (buttons, tags) */
+  --secondary: #a83e10;
   --on-secondary: #ffffff;
   --signal: var(--secondary);
+
+  /* Status and the four foundation tiles */
+  --status: #2f9e6a;
+  --tile-1: #cdeeff;  --on-tile-1: #0e2a47;
+  --tile-2: #a83e10;  --on-tile-2: #ffffff;
+  --tile-3: #ffffff;  --on-tile-3: #0e2a47;
+  --tile-4: #2f9e6a;  --on-tile-4: #0e2a47;
+
+  --focus-ring: #a83e10;
+  --highlighter: #a8dcf7;  /* bar under section headings */
+  --planned: #a83e10;      /* title of a planned (dashed) block */
 
   /* Shape */
   --border: 3px;
@@ -58,13 +74,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #12161d;
-    --card: #1e2430;
-    --ink: #fbfbf9;
-    --line: #fbfbf9;
-    --muted: #c9ced6;
-    --rule: rgba(28, 41, 60, 0.22);
-    --secondary: #5b47e0;
+    --paper: #0b1d33;
+    --card: #132b47;
+    --ink: #f4f8fb;
+    --line: #f4f8fb;
+    --muted: #c3d4e6;
+    --status: #5cc596;
+    --tile-3: #132b47;  --on-tile-3: #f4f8fb;
+    --tile-4: #5cc596;
+    /* the orange ring is under 3:1 on dark surfaces, so use the line colour */
+    --focus-ring: #f4f8fb;
+    --highlighter: #1f4a73;
+    --planned: #ff8a5c;
   }
 }
 
