@@ -1,7 +1,7 @@
 /* Neobrutalism structure, "Blueprint" palette (from blueprint-tokens.css):
-   cyanotype blues with a construction-orange accent. Contrast, light / dark:
+   cyanotype blues with a yellow #ffd23f accent. Contrast, light / dark:
    ink on paper 13.65 / 15.89, muted on paper 8.60 / 11.21, on-primary on primary 11.99,
-   on-secondary on secondary 6.25, primary on secondary 5.14. */
+   on-secondary on secondary 10.09. */
 :root {
   color-scheme: light dark;
 
@@ -17,21 +17,21 @@
   --primary: #cdeeff;
   --on-primary: #0e2a47;    /* also the fixed dark used on light fills in both modes */
 
-  /* Action / accent (buttons, tags) */
-  --secondary: #a83e10;
-  --on-secondary: #ffffff;
+  /* Action / accent (buttons, tags, contact card): yellow #ffd23f, navy on it (10.1:1) */
+  --secondary: #ffd23f;
+  --on-secondary: #0e2a47;
   --signal: var(--secondary);
 
   /* Status and the four foundation tiles */
   --status: #2f9e6a;
   --tile-1: #cdeeff;  --on-tile-1: #0e2a47;
-  --tile-2: #a83e10;  --on-tile-2: #ffffff;
+  --tile-2: #ffd23f;  --on-tile-2: #0e2a47;
   --tile-3: #ffffff;  --on-tile-3: #0e2a47;
   --tile-4: #2f9e6a;  --on-tile-4: #0e2a47;
 
-  --focus-ring: #a83e10;
+  --focus-ring: #0e2a47;   /* yellow is 1.4:1 on paper, so navy in light mode */
   --highlighter: #a8dcf7;  /* bar under section headings */
-  --planned: #a83e10;      /* title of a planned (dashed) block */
+  --planned: #2e4a66;      /* title of a planned (dashed) block */
 
   /* Shape */
   --border: 3px;
@@ -83,9 +83,9 @@
     --tile-3: #132b47;  --on-tile-3: #f4f8fb;
     --tile-4: #5cc596;
     /* the orange ring is under 3:1 on dark surfaces, so use the line colour */
-    --focus-ring: #f4f8fb;
+    --focus-ring: #ffd23f;   /* 11.8:1 on dark paper */
     --highlighter: #1f4a73;
-    --planned: #ff8a5c;
+    --planned: #ffd23f;
   }
 }
 

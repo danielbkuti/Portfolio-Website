@@ -431,14 +431,14 @@
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 1;
-  color: var(--primary);
+  color: var(--on-secondary);
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.12em;
   transition: color var(--t-fast);
 }
-.contact__mail:hover { color: #ffffff; }
+.contact__mail:hover { text-decoration-thickness: 0.14em; }
 .contact__links { display: flex; flex-wrap: wrap; gap: var(--s-4); }
 .contact__links .btn { --line: var(--on-primary); background: #ffffff; color: var(--on-primary); }
 .contact__fine { color: var(--on-secondary); }
@@ -460,7 +460,7 @@
 .signature {
   width: clamp(9rem, 20vw, 14rem);
   height: auto;
-  color: #ffffff;
+  color: var(--on-secondary);
 }
 .signature path {
   fill: currentColor;
