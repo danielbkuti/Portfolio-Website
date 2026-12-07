@@ -1,51 +1,37 @@
 # Portfolio — Design Brief
 
-> **Branch `neobrutalism`:** a variant restyled from the typeui.sh neobrutalism guide
-> (`.claude/skills/design-system/SKILL.md`): yellow `#FDC800` / violet `#432DD7`, Inter + JetBrains Mono,
-> 3px borders, hard offset shadows, cards that lift on hover and press on click. Tokens live in
-> `styles/tokens.css`. The System table below describes the `main` branch.
-
 The brief in one line: **dynamic but not distracting, innovative but not ugly, modern but not formulaic.**
-Each of those tensions becomes a rule we can check work against.
+The visual language is **neobrutalism**, from the typeui.sh guide kept in
+`.claude/skills/design-system/SKILL.md`, which Claude Code applies to design work here.
 
-## 1. Dynamic, not distracting
-- **Motion answers the visitor; it never performs on its own.** No autoplay loops, no ambient
-  blobs, no scroll-jacking. Things move because you pointed, scrolled, or hovered.
-- **One expressive moment per screen.** The hero field is the signature; everything else is
-  quiet (fades, small offsets, ≤ 400 ms).
-- **`prefers-reduced-motion` is a first-class mode**, not an afterthought: the site must look
-  finished with every animation off.
-
-## 2. Innovative, not ugly
-- Innovation lives in **interaction and structure**, not decoration: a project index you read
-  like a table of contents, a hero that reacts like a material, details that reward attention
-  (live local time, current status).
-- Any experiment must survive the "screenshot test": a still frame of it should still look
-  composed.
-
-## 3. Modern, not formulaic
-- Avoid the template tells: gradient-mesh hero, bento grid, glassmorphism cards, "Hi, I'm X 👋",
-  three-column skill icons, giant rounded buttons.
-- Lean on **typography and editorial layout**: a strong grotesque with a variable width axis,
-  a monospace for metadata, generous whitespace, a visible grid.
-- One accent color, used sparingly, as a signal — not as fill.
+## Rules
+- **One recipe for anything raised:** 3px border in `--line`, `--radius` corners, a hard offset
+  shadow (`--shadow-sm`, `--shadow`, `--shadow-lg`). No blur, no gradients, no glass.
+- **Flat, vivid fills used with intent:** yellow marks "you are here / act here" (hero panel, nav
+  current, hovered card); violet marks the main action and the contact card. Everything else
+  is paper and card white.
+- **Motion answers the visitor, mechanically:** hover lifts (translate −2/−3px, bigger shadow),
+  click presses flat (translate +3/+4px, no shadow). The hero enters once on load; the line
+  lens reacts to the pointer; the signature draws once. No scroll fade-ins, no ambient loops.
+- **Reduced motion and no-JS show the finished page.** Hidden states live only under `.js`.
+- **Text on yellow and on white chips stays dark** (`#1c293c`) in both colour schemes;
+  components on fixed fills pin `--line` to dark.
 
 ## System
 | Token | Light | Dark |
 |---|---|---|
-| Paper | `#f3f1ec` | `#111110` |
-| Ink | `#151513` | `#ecebe6` |
-| Muted | `#6d6b64` | `#8f8d85` |
-| Rule | `#d9d6ce` | `#2a2927` |
-| Signal | `#e5482f` | `#ff6a4d` |
+| Paper `--paper` | `#fbfbf9` | `#12161d` |
+| Card `--card` | `#ffffff` | `#1e2430` |
+| Ink / line | `#1c293c` | `#fbfbf9` |
+| Muted | `#3b4657` (9:1) | `#c9ced6` |
+| Primary (yellow) | `#fdc800` | `#fdc800` |
+| Secondary (violet) | `#432dd7` | `#5b47e0` |
 
-- Display / body: **Bricolage Grotesque** (variable: weight, width, optical size).
-- Metadata: system monospace.
-- Spacing on a 4 px base; layout on a 12-column grid with a fluid gutter.
-- Type scale is fluid (`clamp`) so it never needs breakpoint-by-breakpoint tuning.
+- Type: **Inter** 400–900 (headings 900, tight tracking); **JetBrains Mono** for labels and meta.
+- Spacing on a 4px base (4/8/12/16/24/32 and up); fluid type scale via `clamp`.
+- Desktop margins 64–80px; phones 20px. Tap targets 44px+ on phones.
+- Shared components: `.btn` (+ `.btn--primary`), `.chip`, project cards (`.index__link`).
 
-## Open decisions (need input)
-- Name, discipline, and the one-line positioning statement.
-- Which 4–6 projects, and whether each gets a full case-study page.
-- Imagery: screenshots, photography, or type-only?
-- Hosting/domain (static output works on Netlify, Vercel, GitHub Pages, Cloudflare Pages).
+## Open items
+- OJ Shortlets has no link (private repo); add the live site URL to `content/projects.js`.
+- Project summaries could say what changed because of each project.

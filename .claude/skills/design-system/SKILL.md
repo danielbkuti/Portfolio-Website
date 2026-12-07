@@ -2,8 +2,6 @@
 name: neobrutalism
 description: Modern take on brutalism with bold borders, vivid accent colors, and raw, high-contrast layouts on warm surfaces.
 license: MIT
-# Reference only: Claude Code loads this when asked for by name (/neobrutalism), never on its own.
-disable-model-invocation: true
 metadata:
   author: typeui.sh
 ---
