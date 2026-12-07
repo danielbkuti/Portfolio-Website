@@ -1,35 +1,40 @@
-// Placeholder projects. Replace with real work; the homepage index renders from this list.
+// Projects shown in the homepage index, in this order.
+// Summaries are drafted from each repo's description; refine them with outcomes where you can.
 export const projects = [
   {
-    slug: "project-one",
-    title: "Project One",
+    title: "Fauxcus",
     year: 2026,
-    role: "Design & Engineering",
-    summary: "A one-sentence description of the problem, what you did, and why it mattered.",
-    tags: ["Product", "Web"],
+    role: "Full-stack",
+    summary:
+      "A task manager for tasks, subtasks and deadlines: a Django REST Framework API behind a React (Vite) frontend with a state-driven UI.",
+    tags: ["Django", "React", "REST"],
+    href: "https://github.com/danielbkuti/fauxcus",
   },
   {
-    slug: "project-two",
-    title: "Project Two",
-    year: 2025,
-    role: "Lead Designer",
-    summary: "Outcome first: what changed because of this work. Then the how.",
-    tags: ["Brand", "Motion"],
+    title: "Sonic Charger Buddy",
+    year: 2026,
+    role: "iOS",
+    summary:
+      "An iPhone app that puts animated Sonic character sprites in the Dynamic Island.",
+    tags: ["Swift", "iOS", "Live Activities"],
+    href: "https://github.com/danielbkuti/Sonic-Charger-Buddy",
   },
   {
-    slug: "project-three",
-    title: "Project Three",
-    year: 2025,
-    role: "Engineering",
-    summary: "Keep it short here — the case-study page carries the depth.",
-    tags: ["Systems", "Tooling"],
+    title: "OJ Shortlets",
+    year: 2026,
+    role: "Web",
+    summary:
+      "A one-page website for a short-let apartment business in Lagos, built with plain HTML, CSS and JavaScript.",
+    tags: ["HTML", "CSS", "JS"],
+    href: null, // repo is private: add the live site URL here
   },
   {
-    slug: "project-four",
-    title: "Project Four",
-    year: 2024,
-    role: "Research & Prototype",
-    summary: "An experiment or side project that shows how you think.",
-    tags: ["Experiment"],
+    title: "Ederson, in numbers",
+    year: 2026,
+    role: "Data analysis",
+    summary:
+      "An analysis of Manchester City goalkeeper Ederson Moraes's performance data from 2017 to 2025.",
+    tags: ["Python", "Jupyter", "Pandas"],
+    href: "https://github.com/danielbkuti/Soccer_Analysis",
   },
 ];

@@ -15,7 +15,7 @@ function renderIndex(list) {
 
   ol.innerHTML = list.map((p, i) => `
     <li class="index__row" data-reveal style="transition-delay:${i * 60}ms">
-      <a class="index__link" href="work/${p.slug}/">
+      <${p.href ? "a" : "div"} class="index__link"${p.href ? ` href="${p.href}" target="_blank" rel="noopener"` : ' tabindex="0"'}>
         <span class="index__num">${String(i + 1).padStart(2, "0")}</span>
         <span class="index__title">${p.title}</span>
         <span class="index__meta"><span>${p.role}</span><span>${p.year}</span></span>
@@ -23,7 +23,7 @@ function renderIndex(list) {
           <p>${p.summary}</p>
           <ul class="index__tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
         </div>
-      </a>
+      </${p.href ? "a" : "div"}>
     </li>`).join("");
 
   if (count) count.textContent = `${String(list.length).padStart(2, "0")} projects`;
@@ -41,3 +41,16 @@ const year = document.querySelector("[data-year]");
 if (year) year.textContent = new Date().getFullYear();
 
 initReveal();
+
+// Sign the footer once, the first time it comes into view
+const sign = document.querySelector("[data-sign]");
+if (sign && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    sign.classList.add("is-signed");
+    io.disconnect();
+  }, { threshold: 0.6 });
+  io.observe(sign);
+} else if (sign) {
+  sign.classList.add("is-signed");
+}

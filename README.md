@@ -25,5 +25,5 @@ portfolio/
 │   └── reveal.js         # quiet scroll reveals
 ├── content/
 │   └── projects.js       # project data (edit this, not the HTML)
-└── assets/               # images, favicon, og image
+└── assets/               # profile photo; signature is inlined in index.html
 ```
