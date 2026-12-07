@@ -173,6 +173,7 @@
 }
 .hero__inner a { pointer-events: auto; }
 .hero__inner .eyebrow { justify-self: start; }
+.hero__inner .eyebrow.chip { background: var(--violet); color: var(--on-violet); --line: var(--on-primary); border-color: var(--on-primary); box-shadow: 3px 3px 0 var(--on-primary); }
 .hero__title {
   font-size: var(--step-4);
   font-weight: 900;

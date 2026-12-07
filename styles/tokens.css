@@ -1,37 +1,43 @@
-/* Neobrutalism structure, "Blueprint" palette (from blueprint-tokens.css):
-   cyanotype blues with a yellow #ffd23f accent. Contrast, light / dark:
-   ink on paper 13.65 / 15.89, muted on paper 8.60 / 11.21, on-primary on primary 11.99,
-   on-secondary on secondary 10.09. */
+/* Neobrutalism structure, "Blueprint x Sage" palette (Palette 10 light "soft",
+   Palette 12 "dark v2"): cyanotype highlight, sage as the only action colour,
+   violet used once (hero badge + one foundation tile). Contrast, light / dark:
+   ink on paper 11.79 / 15.36, muted on paper 7.44 / 10.73, on-primary on primary
+   13.62 / 14.04, on-secondary on sage 4.87 / 5.49, violet badge text 6.00,
+   sage focus ring on paper 3.24 / 4.89. */
 :root {
   color-scheme: light dark;
 
   /* Surfaces and text */
-  --paper: #f4f8fb;
-  --card: #ffffff;
-  --ink: #0e2a47;
-  --line: #0e2a47;          /* borders and hard shadows */
-  --muted: #2e4a66;
-  --rule: rgba(14, 42, 71, 0.16); /* hero line field */
+  --paper: #d8eaf6;
+  --card: #e8f4fc;
+  --ink: #13294a;
+  --line: #13294a;          /* borders and hard shadows */
+  --muted: #2c4a68;
+  --rule: rgba(19, 41, 74, 0.16); /* hero line field (on the highlight) */
 
   /* Highlight (large areas, "you are here") */
-  --primary: #cdeeff;
-  --on-primary: #0e2a47;    /* also the fixed dark used on light fills in both modes */
+  --primary: #d0eefa;
+  --on-primary: #0a1f3a;    /* also the fixed dark used on light fills in both modes */
 
-  /* Action / accent (buttons, tags, contact card): yellow #ffd23f, navy on it (10.1:1) */
-  --secondary: #ffd23f;
-  --on-secondary: #0e2a47;
+  /* Action (buttons, tags, contact card): sage */
+  --secondary: #6b8760;
+  --on-secondary: #050d1a;
   --signal: var(--secondary);
 
-  /* Status and the four foundation tiles */
-  --status: #2f9e6a;
-  --tile-1: #cdeeff;  --on-tile-1: #0e2a47;
-  --tile-2: #ffd23f;  --on-tile-2: #0e2a47;
-  --tile-3: #ffffff;  --on-tile-3: #0e2a47;
-  --tile-4: #2f9e6a;  --on-tile-4: #0e2a47;
+  /* Violet: used once, on the hero badge and the third foundation tile */
+  --violet: #7d3a9a;
+  --on-violet: #fbe6ef;
 
-  --focus-ring: #0e2a47;   /* yellow is 1.4:1 on paper, so navy in light mode */
-  --highlighter: #a8dcf7;  /* bar under section headings */
-  --planned: #2e4a66;      /* title of a planned (dashed) block */
+  /* Status and the four foundation tiles */
+  --status: #2f5fd0;
+  --tile-1: var(--primary);  --on-tile-1: var(--on-primary);
+  --tile-2: var(--secondary); --on-tile-2: var(--on-secondary);
+  --tile-3: var(--violet);   --on-tile-3: var(--on-violet);
+  --tile-4: #2f5fd0;         --on-tile-4: #e2f4fd;
+
+  --focus-ring: var(--secondary);
+  --highlighter: #b6cdab;  /* sage tint under section headings, navy on it 8.5:1 */
+  --planned: #2c4a68;      /* title of a planned (dashed) block */
 
   /* Shape */
   --border: 3px;
@@ -74,18 +80,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0b1d33;
-    --card: #132b47;
-    --ink: #f4f8fb;
-    --line: #f4f8fb;
-    --muted: #c3d4e6;
-    --status: #5cc596;
-    --tile-3: #132b47;  --on-tile-3: #f4f8fb;
-    --tile-4: #5cc596;
-    /* the orange ring is under 3:1 on dark surfaces, so use the line colour */
-    --focus-ring: #ffd23f;   /* 11.8:1 on dark paper */
-    --highlighter: #1f4a73;
-    --planned: #ffd23f;
+    --paper: #0b1b2e;
+    --card: #15345a;
+    --ink: #e2f4fd;
+    --line: #9fd0ee;
+    --muted: #b5cfe2;
+    --primary: #d4f1ff;
+    --secondary: #739068;
+    --status: #8fd3a0;
+    --tile-4: #15345a;  --on-tile-4: #e2f4fd;
+    --highlighter: #24507f;
+    --planned: #739068;
   }
 }
 

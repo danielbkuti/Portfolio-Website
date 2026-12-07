@@ -18,20 +18,23 @@ The visual language is **neobrutalism**, from the typeui.sh guide kept in
   components on fixed fills pin `--line` to dark.
 
 ## System
-Palette: **Blueprint** (cyanotype blues, yellow `#ffd23f` accent). Brief for new palettes:
-`docs/colour-brief.md`. All values live in `styles/tokens.css`.
+Palette: **Blueprint × Sage** (cyanotype blues, sage action colour, violet used once on the hero
+badge and the third foundation tile). Brief for new palettes: `docs/colour-brief.md`. All values
+live in `styles/tokens.css`.
 
 | Token | Light | Dark |
 |---|---|---|
-| Paper `--paper` | `#f4f8fb` | `#0b1d33` |
-| Card `--card` | `#ffffff` | `#132b47` |
-| Ink / line | `#0e2a47` | `#f4f8fb` |
-| Muted | `#2e4a66` | `#c3d4e6` |
-| Highlight `--primary` | `#cdeeff` | same |
-| Accent `--secondary` | `#ffd23f` (navy text on it) | same |
-| Status | `#2f9e6a` | `#5cc596` |
-| Highlighter bar | `#a8dcf7` | `#1f4a73` |
-| Focus ring | `#0e2a47` | `#ffd23f` |
+| Paper `--paper` | `#d8eaf6` | `#0b1b2e` |
+| Card `--card` | `#e8f4fc` | `#15345a` |
+| Ink `--ink` | `#13294a` | `#e2f4fd` |
+| Line `--line` | `#13294a` | `#9fd0ee` |
+| Muted | `#2c4a68` | `#b5cfe2` |
+| Highlight `--primary` | `#d0eefa` (text `#0a1f3a`) | `#d4f1ff` |
+| Action `--secondary` (sage) | `#6b8760` (text `#050d1a`) | `#739068` |
+| Violet (once) | `#7d3a9a` (text `#fbe6ef`) | same |
+| Status | `#2f5fd0` | `#8fd3a0` |
+| Highlighter bar | `#b6cdab` | `#24507f` |
+| Focus ring | sage | sage |
 
 - Type: **Inter** 400–900 (headings 900, tight tracking); **JetBrains Mono** for labels and meta.
 - Spacing on a 4px base (4/8/12/16/24/32 and up); fluid type scale via `clamp`.
