@@ -8,8 +8,8 @@
   <meta name="description" content="Daniel Biodun-Kuti, software engineer. Crafting intelligent, interactive, and meaningful digital experiences through code and design.">
   <link rel="canonical" href="https://portfolio-website-ashen-iota.vercel.app/">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12161d" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio-website-ashen-iota.vercel.app/">
   <meta property="og:title" content="Daniel Biodun-Kuti — Software Engineer">
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..700&display=swap">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/main.css">
@@ -36,14 +36,15 @@
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-    <p class="bar__meta"><span class="dot" aria-hidden="true"></span><span data-clock>--:--</span></p>
+    <p class="bar__meta chip"><span class="dot" aria-hidden="true"></span><span data-clock>--:--</span></p>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__panel">
       <canvas class="hero__field" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <p class="eyebrow">Software Engineer — Portfolio 2026</p>
+        <p class="eyebrow chip">Software Engineer — Portfolio 2026</p>
         <h1 id="hero-title" class="hero__title">
           <span>Daniel</span>
           <span>Biodun-<em>Kuti</em></span>
@@ -53,11 +54,12 @@
           through code and design.
         </p>
         <p class="hero__actions">
-          <a class="hero__action hero__action--primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
-          <a class="hero__action" href="mailto:danielbiodunkuti@gmail.com">Email Daniel <span aria-hidden="true">→</span></a>
+          <a class="btn btn--primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="mailto:danielbiodunkuti@gmail.com">Email Daniel <span aria-hidden="true">→</span></a>
         </p>
       </div>
-      <p class="hero__hint" aria-hidden="true">Move your cursor — scroll for work ↓</p>
+      <p class="hero__hint chip" aria-hidden="true">Move your cursor ✦</p>
+      </div>
     </section>
 
     <section id="work" class="section" aria-labelledby="work-title">
@@ -92,11 +94,12 @@
   </main>
 
   <footer id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="contact__card">
     <h2 id="contact-title" class="eyebrow">Contact</h2>
     <a class="contact__mail" href="mailto:danielbiodunkuti@gmail.com">danielbiodunkuti<wbr>@gmail.com</a>
     <ul class="contact__links">
-      <li><a href="https://linkedin.com/in/danielbiodunkuti" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/danielbkuti" rel="noopener">GitHub</a></li>
+      <li><a class="btn" href="https://linkedin.com/in/danielbiodunkuti" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+      <li><a class="btn" href="https://github.com/danielbkuti" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
     </ul>
     <div class="contact__sign">
       <svg class="signature" viewBox="540 -1420 1950 760" role="img" aria-label="Daniel Biodun-Kuti's signature" data-sign>
@@ -107,6 +110,7 @@
     </g>
   </svg>
       <p class="contact__fine">© <span data-year></span> Daniel Biodun-Kuti</p>
+    </div>
     </div>
   </footer>
 </body>

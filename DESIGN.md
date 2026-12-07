@@ -1,5 +1,10 @@
 # Portfolio — Design Brief
 
+> **Branch `neobrutalism`:** a variant restyled from the typeui.sh neobrutalism guide
+> (`.claude/skills/design-system/SKILL.md`): yellow `#FDC800` / violet `#432DD7`, Inter + JetBrains Mono,
+> 3px borders, hard offset shadows, cards that lift on hover and press on click. Tokens live in
+> `styles/tokens.css`. The System table below describes the `main` branch.
+
 The brief in one line: **dynamic but not distracting, innovative but not ugly, modern but not formulaic.**
 Each of those tensions becomes a rule we can check work against.
 

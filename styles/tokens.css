@@ -1,23 +1,39 @@
+/* Neobrutalism theme — tokens from the typeui.sh "neobrutalism" guide
+   (.claude/skills/design-system/SKILL.md): primary #FDC800, secondary #432DD7,
+   surface #FBFBF9, text #1C293C, Inter + JetBrains Mono, 4/8/12/16/24/32 spacing. */
 :root {
   color-scheme: light dark;
 
   /* Color */
-  --paper: #f3f1ec;
-  --ink: #151513;
-  --muted: #4f4d47;
-  --rule: #d9d6ce;
-  --signal: #e5482f;
+  --paper: #fbfbf9;        /* page surface */
+  --card: #ffffff;         /* raised surfaces */
+  --ink: #1c293c;          /* text */
+  --line: #1c293c;         /* borders and hard shadows */
+  --muted: #3b4657;        /* secondary text, 9:1 on paper */
+  --rule: rgba(28, 41, 60, 0.16); /* hero line field */
+  --primary: #fdc800;      /* yellow */
+  --on-primary: #1c293c;
+  --secondary: #432dd7;    /* violet */
+  --on-secondary: #ffffff;
+  --signal: var(--secondary);
+
+  /* Shape */
+  --border: 3px;
+  --radius: 8px;
+  --shadow: 6px 6px 0 var(--line);
+  --shadow-lg: 10px 10px 0 var(--line);
+  --shadow-sm: 3px 3px 0 var(--line);
 
   /* Type */
-  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.6rem);
-  --step-2: clamp(1.6rem, 1.35rem + 1.2vw, 2.4rem);
-  --step-3: clamp(2.4rem, 1.6rem + 4vw, 5rem);
-  --step-4: clamp(3.4rem, 1.8rem + 8vw, 9.5rem);
+  --step--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-0: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem);
+  --step-2: clamp(1.6875rem, 1.4rem + 1.2vw, 2.1875rem);
+  --step-3: clamp(2.2rem, 1.6rem + 3vw, 3.6rem);
+  --step-4: clamp(3rem, 1.6rem + 7vw, 8rem);
 
   /* Space (4px base) */
   --s-1: 0.25rem;
@@ -33,20 +49,22 @@
   --gutter: clamp(1.25rem, 5.5vw, 5rem);
   --max: 1440px;
 
-  /* Motion */
-  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --t-fast: 160ms;
-  --t-base: 320ms;
-  --t-slow: 640ms;
+  /* Motion: snappy, mechanical */
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-slow: 480ms;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #111110;
-    --ink: #ecebe6;
-    --muted: #a8a69e;
-    --rule: #2a2927;
-    --signal: #ff6a4d;
+    --paper: #12161d;
+    --card: #1e2430;
+    --ink: #fbfbf9;
+    --line: #fbfbf9;
+    --muted: #c9ced6;
+    --rule: rgba(28, 41, 60, 0.22);
+    --secondary: #5b47e0;
   }
 }
 
