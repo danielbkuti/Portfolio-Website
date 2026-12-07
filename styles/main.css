@@ -33,7 +33,8 @@
   transition: background-size var(--t-base) var(--ease);
 }
 .bar__nav a:hover,
-.contact__links a:hover { background-size: 100% 1px; }
+.contact__links a:hover,
+.bar__nav a[aria-current="true"] { background-size: 100% 1px; }
 
 /* ---------- Top bar ---------- */
 .bar {
@@ -106,6 +107,28 @@
   line-height: 1.35;
   color: var(--muted);
 }
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  pointer-events: auto;
+  animation: rise var(--t-slow) var(--ease) 440ms both;
+}
+.hero__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--t-fast), gap var(--t-base) var(--ease);
+}
+.hero__action:hover { color: var(--signal); gap: var(--s-3); }
+.hero__action--primary { color: var(--signal); }
+
 .hero__hint {
   position: absolute;
   right: var(--gutter);
@@ -278,17 +301,8 @@
 .contact__links { display: flex; gap: var(--s-6); }
 .contact__fine { color: var(--muted); }
 
-/* ---------- Scroll reveal ---------- */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(1rem);
-  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
-}
-[data-reveal].is-in { opacity: 1; transform: none; }
-
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1; transform: none; }
-  .hero__title span, .hero__lede, .hero .eyebrow { animation: none; }
+  .hero__title span, .hero__lede, .hero .eyebrow, .hero__actions { animation: none; }
 }
 
 /* ---------- Small screens ---------- */
@@ -301,6 +315,15 @@
   .index__meta { grid-column: 2; grid-row: 2; text-align: left; padding-top: var(--s-2); }
   .index__detail { grid-row: 3; flex-direction: column; gap: 0; }
   .about__lead { grid-column: 1 / -1; }
+  .about__body { grid-template-columns: minmax(0, 1fr); }
+  .bar__name,
+  .contact__links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .contact__links { gap: var(--s-8); }
+  .hero__action { flex: 1 1 100%; justify-content: space-between; }
+}
+
+@media (max-width: 380px) {
+  .bar__meta { display: none; }
 }
 
 /* ---------- About: photo ---------- */
@@ -339,6 +362,9 @@
   stroke: currentColor;
   stroke-width: 6;
   stroke-dasharray: 1;
+}
+/* The unsigned state applies only while the script is running to sign it */
+.js .signature path {
   stroke-dashoffset: 1;
   fill-opacity: 0;
 }
@@ -352,7 +378,7 @@
 @keyframes ink { to { fill-opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .signature path { stroke-dashoffset: 0; fill-opacity: 1; }
+  .js .signature path { stroke-dashoffset: 0; fill-opacity: 1; }
   .signature.is-signed path { animation: none; }
 }
 

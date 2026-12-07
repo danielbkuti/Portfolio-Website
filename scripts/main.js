@@ -1,7 +1,6 @@
 import { projects } from "../content/projects.js";
 import { initField } from "./field.js";
 import { initClock } from "./clock.js";
-import { initReveal } from "./reveal.js";
 
 const SITE = {
   timeZone: "Africa/Lagos", // undefined would show the visitor's own time
@@ -14,7 +13,7 @@ function renderIndex(list) {
   if (!ol) return;
 
   ol.innerHTML = list.map((p, i) => `
-    <li class="index__row" data-reveal style="transition-delay:${i * 60}ms">
+    <li class="index__row">
       <${p.href ? "a" : "div"} class="index__link"${p.href ? ` href="${p.href}" target="_blank" rel="noopener"` : ' tabindex="0"'}>
         <span class="index__num">${String(i + 1).padStart(2, "0")}</span>
         <span class="index__title">${p.title}</span>
@@ -40,7 +39,20 @@ if (clock) initClock(clock, { timeZone: SITE.timeZone, label: SITE.clockLabel })
 const year = document.querySelector("[data-year]");
 if (year) year.textContent = new Date().getFullYear();
 
-initReveal();
+// Underline the nav link of the section on screen
+const navLinks = [...document.querySelectorAll(".bar__nav a[href^='#']")];
+const targets = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+if (targets.length && "IntersectionObserver" in window) {
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const link = navLinks.find((a) => a.getAttribute("href") === `#${e.target.id}`);
+      if (!link) continue;
+      if (e.isIntersecting) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  targets.forEach((t) => spy.observe(t));
+}
 
 // Sign the footer once, the first time it comes into view
 const sign = document.querySelector("[data-sign]");

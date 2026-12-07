@@ -21,9 +21,8 @@ portfolio/
 ├── scripts/
 │   ├── main.js           # entry: wires up modules
 │   ├── field.js          # hero line field (pointer-reactive canvas)
-│   ├── clock.js          # live local time
-│   └── reveal.js         # quiet scroll reveals
+│   └── clock.js          # live local time
 ├── content/
 │   └── projects.js       # project data (edit this, not the HTML)
-└── assets/               # profile photo; signature is inlined in index.html
+└── assets/               # profile photo, icon, share image; signature is inlined in index.html
 ```
