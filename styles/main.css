@@ -68,6 +68,15 @@
 .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--line); }
 .btn--primary { background: var(--secondary); color: var(--on-secondary); }
+/* Text on sage is set like the "Kuti" tile: white letters with a navy outline drawn behind the fill */
+.btn--primary,
+.index__tags li,
+.marquee__band,
+.stone:nth-child(2) .stone__letter {
+  -webkit-text-stroke: max(0.06em, 2.5px) var(--on-primary);
+  paint-order: stroke fill;
+}
+.contact__card { --on-secondary: #050d1a; }   /* the contact card keeps plain near-black text */
 
 /* ---------- Top bar ---------- */
 .bar {
@@ -197,35 +206,48 @@
   transform: rotate(-2deg);
 }
 /* ---------- The degree sticker: a small "BSc" stuck on the corner of "Kuti" ---------- */
+@property --c { syntax: "<length>"; inherits: true; initial-value: 200px; }
 .hero__title em { position: relative; }
 .sticker {
   position: absolute;
   right: -1.9em;
   bottom: -0.75em;
   z-index: 2;
-  padding: 0.15rem 0.45rem 0.2rem;
-  /* the print: navy, with a white die-cut rim and a thin cut line round it */
-  background: var(--on-primary);
-  color: #b6cdab;              /* fixed sage tint: the print is navy in both colour schemes */
-  border: 3px solid #ffffff;
-  border-radius: 8px;
-  outline: 1.5px solid var(--on-primary);
-  box-shadow: 2px 3px 0 rgba(10, 31, 58, 0.35);
-  -webkit-text-stroke: 0;
+  display: block;
   font-family: var(--font-sans);
   font-size: max(0.7rem, 0.15em); /* scales with "Kuti", so it covers the same sliver of the i */
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  -webkit-text-stroke: 0;
   rotate: 8deg;
+  /* the peel: --c is where the fold line crosses (x + y = --c, from the top-left corner).
+     --c-rest (set by scripts/hero.js from the sticker's size) leaves it whole; a small --c peels it almost off */
+  --c: var(--c-rest, 7em);
   pointer-events: auto;
-  cursor: default;
-  transition: rotate var(--t-base) var(--ease), scale var(--t-base) var(--ease);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: rotate var(--t-base) var(--ease), scale var(--t-base) var(--ease), --c 620ms cubic-bezier(0.45, 0, 0.2, 1);
   animation: slap 380ms cubic-bezier(0.3, 1.5, 0.5, 1) 650ms backwards;
 }
+/* the print: navy, with a white die-cut rim and a thin cut line round it */
+.sticker__face {
+  position: relative;
+  display: block;
+  padding: 0.15rem 0.45rem 0.2rem;
+  background-color: var(--on-primary);
+  color: #b6cdab;              /* fixed sage tint: the print is navy in both colour schemes */
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+  outline: 1.5px solid var(--on-primary);
+  box-shadow: 2px 3px 0 rgba(10, 31, 58, 0.35);
+  /* everything past the fold line is lifted off */
+  clip-path: polygon(-20px -20px, calc(var(--c) + 20px) -20px, -20px calc(var(--c) + 20px));
+}
 /* the peeling corner: a folded-back flap of white backing at the bottom right */
-.sticker::after {
+.sticker__face::after {
   content: "";
   position: absolute;
   right: -3px;
@@ -235,21 +257,56 @@
   background: linear-gradient(135deg, #e7eef5 0 50%, transparent 50%);
   border-top-left-radius: 3px;
   box-shadow: -1px -1px 2px rgba(10, 31, 58, 0.25);
-  transition: width var(--t-base) var(--ease), height var(--t-base) var(--ease);
+  transition: width var(--t-base) var(--ease), height var(--t-base) var(--ease), opacity 120ms linear;
+}
+/* what was under the sticker: the school, printed on a sage label the same size as the sticker */
+.sticker__under {
+  position: absolute;
+  inset: 0;                      /* exactly the sticker's own size */
+  display: grid;
+  place-items: center;
+  font-size: max(0.62em, 8px);   /* small enough for "UofM '25" to fit where "BSc" was */
+  letter-spacing: -0.02em;
+  background: #b6cdab;
+  color: var(--on-primary);
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+  outline: 1.5px dashed var(--on-primary);
+}
+/* the lifted part: the sticker's pale backing, folded back over the fold line (a mirror across x + y = --c) */
+.sticker__flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 1.5px rgba(10, 31, 58, 0.35));
+}
+.sticker__flap i {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f7fafc, #dbe4ec);
+  box-shadow: inset 0 0 0 1px rgba(10, 31, 58, 0.18);
+  clip-path: polygon(calc(var(--c) + 20px) -20px, 400px -20px, 400px 400px, -20px 400px, -20px calc(var(--c) + 20px));
+  transform-origin: 0 0;
+  transform: translate(var(--c), var(--c)) matrix(0, -1, -1, 0, 0, 0);
 }
 .sticker:hover { rotate: 2deg; scale: 1.1; }
-.sticker:hover::after { width: 13px; height: 13px; }
+.sticker:hover .sticker__face::after { width: 13px; height: 13px; }
+/* peeled: lifted from the curled bottom-right corner and folded back toward the top-left, uncovering the label */
+.sticker.is-peeled { rotate: 2deg; --c: 0.9em; }   /* its top-left corner stays stuck down */
+.sticker.is-peeled .sticker__face::after { opacity: 0; }
 @keyframes slap {
   0%   { opacity: 0; scale: 2; rotate: -12deg; }
   60%  { opacity: 1; }
   100% { scale: 1; rotate: 8deg; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sticker { animation: none; transition: none; }
+  .sticker, .sticker__face::after { animation: none; transition: none; }
 }
 /* On phones the sticker can't shrink as far as "Kuti" does, so it sits a little further out */
 @media (max-width: 720px) {
   .sticker { right: -1.4em; bottom: -1em; }
+  .sticker__face { padding-inline: 0.55rem; }  /* a touch wider, so "UofM '25" stays readable underneath */
 }
 
 /* The name joke: a "Pronunciation help" button beside the first name */
@@ -304,8 +361,8 @@
 .name-swap [data-name] { visibility: hidden; }
 
 .hero__lede {
-  max-width: 36ch;
-  font-size: var(--step-1);
+  max-width: 44ch;               /* about the same column width as before, at the smaller size */
+  font-size: var(--step-0);
   font-weight: 500;
   line-height: 1.4;
 }
@@ -468,7 +525,7 @@
 }
 .about__lead {
   grid-column: 1 / span 7;
-  font-size: var(--step-2);
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);   /* a step under --step-2 */
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -790,8 +847,8 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 }
 .about__text .about__lead { grid-column: auto; }
 .about__text > p:not(.about__lead) {
-  max-width: 54ch;
-  font-size: var(--step-1);
+  max-width: 58ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); /* a touch under --step-1 */
   font-weight: 500;
   line-height: 1.5;
   color: var(--muted);

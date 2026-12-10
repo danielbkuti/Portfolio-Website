@@ -24,6 +24,7 @@ const HOME = [
     ["hero.switch", "line", "The switch under your name", "The joke label for the switch that swaps Tirenioluwa for Daniel."],
     ["hero.lede", "text", "The paragraph under your name", "Two or three sentences: who you are and what this site is. Say it the way you'd introduce yourself to someone you're happy to meet."],
     ["hero.sticker", "line", "The little sticker on \"Kuti\"", "Your qualification, as short as it gets."],
+    ["hero.stickerUnder", "line", "Under the sticker (shown when it's peeled back)", "Where and when you earned it, as short as it gets."],
     ["hero.cta", "line", "The main button", "A few words that send people to your projects."],
     ["hero.notes", "list", "Hidden notes in the banner (seen under the mouse's light)", "Up to 7 short handwritten-style notes, one per line, in order: top middle, upper right, middle, lower right, bottom middle, top left corner, bottom right corner."],
     ["marquee", "list", "The scrolling sage band", "Short phrases, one per line. Slogans, skills, places, things you'd shout about."],

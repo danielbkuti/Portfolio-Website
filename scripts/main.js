@@ -3,7 +3,7 @@ import { journey } from "../content/journey.js";
 import { initField } from "./field.js";
 import { initClock } from "./clock.js";
 import { initMotion } from "./motion.js";
-import { layBricks, initHandoff, initDepth } from "./hero.js";
+import { layBricks, initHandoff, initDepth, initSticker } from "./hero.js";
 
 const SITE = {
   timeZone: "Africa/Lagos", // undefined would show the visitor's own time
@@ -83,6 +83,7 @@ document.querySelectorAll("[data-name-toggle]").forEach((b) => b.addEventListene
   setName(easyName, "flip");
 }));
 initHandoff();
+initSticker();
 const heroPanel = document.querySelector(".hero__panel");
 if (heroPanel) initDepth(heroPanel);
 

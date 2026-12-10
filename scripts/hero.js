@@ -138,3 +138,23 @@ export function initDepth(panel) {
     scroll();
   }
 }
+
+// ---------- The degree sticker: click to peel it back from its corner and show the school; click again or scroll away to stick it down ----------
+export function initSticker() {
+  const sticker = document.querySelector("[data-sticker]");
+  if (!sticker) return;
+  // the fold rests just past the bottom-right corner, so the sticker starts whole and the peel starts straight away
+  const face = sticker.querySelector(".sticker__face");
+  const rest = () => sticker.style.setProperty("--c-rest", `${face.offsetWidth + face.offsetHeight + 6}px`);
+  rest();
+  new ResizeObserver(rest).observe(face);
+  let peeledAt = 0;
+  const peel = (on) => {
+    sticker.classList.toggle("is-peeled", on);
+    if (on) peeledAt = window.scrollY;
+  };
+  sticker.addEventListener("click", () => peel(!sticker.classList.contains("is-peeled")));
+  window.addEventListener("scroll", () => {
+    if (sticker.classList.contains("is-peeled") && Math.abs(window.scrollY - peeledAt) > 80) peel(false);
+  }, { passive: true });
+}

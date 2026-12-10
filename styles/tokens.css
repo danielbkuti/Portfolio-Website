@@ -2,7 +2,7 @@
    Palette 12 "dark v2"): cyanotype highlight, sage as the only action colour,
    violet used once (hero badge + one foundation tile). Contrast, light / dark:
    ink on paper 11.79 / 15.36, muted on paper 7.44 / 10.73, on-primary on primary
-   13.62 / 14.04, on-secondary on sage 4.87 / 5.49, violet badge text 6.00,
+   13.62 / 14.04, white on sage 3.9 / 3.5, always with a navy text outline, violet badge text 6.00,
    sage focus ring on paper 3.24 / 4.89. */
 :root {
   color-scheme: light dark;
@@ -21,7 +21,7 @@
 
   /* Action (buttons, tags, contact card): sage */
   --secondary: #6b8760;
-  --on-secondary: #050d1a;
+  --on-secondary: #ffffff;  /* white with a navy outline, like the "Kuti" tile (see .on-sage in main.css) */
   --signal: var(--secondary);
 
   /* Violet (now brown): the third foundation tile */
