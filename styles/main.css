@@ -1025,6 +1025,8 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 .motion .log { --progress: 0; }
 .motion .log__entry:not(.is-in)::before { transform: scale(0); }
 .motion .log__entry:not(.is-in) .log__card { opacity: 0; transform: translateX(24px); }
+/* cards waiting to slide in sit 24px to the right: keep that from widening the page on phones */
+.motion .section:has(> .log) { overflow-x: clip; }
 .motion .log__entry.is-in::before { animation: stamp 360ms var(--ease) backwards; }
 .motion .log__entry.is-in .log__card { animation: slide-in 420ms var(--ease) 80ms backwards; }
 @keyframes stamp {
@@ -1091,3 +1093,81 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   .marquee__track > span:nth-child(n + 17) { display: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ---------- Banner name: laid brick by brick, flipped by "Pronunciation help" (scripts/hero.js) ---------- */
+.hero__title > span.has-bricks { animation: none; }       /* the bricks bring their own entrance */
+.bricks { display: inline-block; white-space: nowrap; perspective: 600px; }
+.brick { display: inline-block; transform-origin: 50% 70%; }
+/* first load: each letter falls in, tilted, and lands with a small bounce */
+.motion .bricks--drop .brick {
+  animation: brick-drop 560ms cubic-bezier(0.3, 1.45, 0.5, 1) calc(120ms + var(--i) * 45ms) backwards;
+}
+@keyframes brick-drop {
+  0%   { opacity: 0; transform: translateY(-0.9em) rotate(var(--r)); }
+  35%  { opacity: 1; }
+  100% { transform: none; }
+}
+/* the switch: the old name flips away letter by letter, the new one flips in */
+.motion .bricks--out .brick {
+  animation: brick-out 200ms cubic-bezier(0.5, 0, 0.75, 0) calc(var(--i) * 28ms) forwards;
+}
+.motion .bricks--flip .brick {
+  animation: brick-in 320ms cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--i) * 34ms) backwards;
+}
+@keyframes brick-out { to { opacity: 0; transform: rotateX(90deg); } }
+@keyframes brick-in  { from { opacity: 0; transform: rotateX(-90deg); } }
+
+/* ---------- Hand-off: the banner name docks into the top bar as you scroll (scripts/hero.js) ---------- */
+.handoff .hero__title { transform-origin: 0 0; will-change: translate, scale; }
+/* the bar's chip waits until the banner name reaches it; keyboard focus always shows it */
+.handoff .bar__name {
+  opacity: var(--chip-in, 0);
+  translate: 0 calc((1 - var(--chip-in, 0)) * 8px);
+  scale: calc(0.9 + var(--chip-in, 0) * 0.1);
+}
+.handoff .bar__name:focus-visible { opacity: 1; translate: none; scale: none; }
+
+/* ---------- Banner depth: a pointer light shows hidden notes, the layers drift (scripts/hero.js) ---------- */
+.hero__notes {
+  position: absolute; inset: 0; pointer-events: none;
+  --mx: -999px; --my: -999px; --ma: 0;
+  /* a fine square grid, only seen through the light */
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--on-primary) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--on-primary) 30%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(circle 200px at var(--mx) var(--my), #000 50%, transparent 100%);
+  mask-image: radial-gradient(circle 200px at var(--mx) var(--my), #000 50%, transparent 100%);
+  opacity: var(--ma);
+}
+.hero__notes span {
+  position: absolute; left: var(--x); top: var(--y);
+  font: 700 22px/1.2 "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  color: var(--on-primary); rotate: -3deg; white-space: nowrap;
+}
+.hero__notes span:nth-child(even) { rotate: 2deg; }
+/* small crosshairs, like survey marks */
+.hero__notes i {
+  position: absolute; left: var(--x); top: var(--y); width: 26px; height: 26px; translate: -50% -50%;
+  border: 1.5px solid var(--on-primary); border-radius: 50%;
+}
+.hero__notes i::before, .hero__notes i::after { content: ""; position: absolute; background: var(--on-primary); }
+.hero__notes i::before { left: 50%; top: -8px; bottom: -8px; width: 1.5px; translate: -50% 0; }
+.hero__notes i::after { top: 50%; left: -8px; right: -8px; height: 1.5px; translate: 0 -50%; }
+/* no pointer to follow on touch screens: the notes stay hidden there */
+@media (hover: none) { .hero__notes { display: none; } }
+
+/* the layers, from back to front, drift further the nearer they are */
+.depth .hero__panel { --px: 0; --py: 0; --sy: 0; }
+.depth .hero__photo {
+  scale: 1.06;
+  translate: calc(var(--px) * -22px) calc(var(--py) * -14px + var(--sy) * 0.18px);
+}
+.depth .hero__field { translate: calc(var(--px) * 8px) calc(var(--py) * 6px); }
+.depth .hero__notes { translate: calc(var(--px) * 12px) calc(var(--py) * 9px); }
+.depth .hero__inner { translate: calc(var(--px) * 6px) calc(var(--py) * 4px); }
+.depth .hero__title em {
+  translate: calc(var(--px) * 10px) calc(var(--py) * 7px);
+  box-shadow: calc(6px - var(--px) * 4px) calc(6px - var(--py) * 4px) 0 var(--on-primary);
+}
+.depth .sticker { translate: calc(var(--px) * 9px) calc(var(--py) * 7px); }

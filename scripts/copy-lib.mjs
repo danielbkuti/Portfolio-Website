@@ -25,6 +25,7 @@ const HOME = [
     ["hero.lede", "text", "The paragraph under your name", "Two or three sentences: who you are and what this site is. Say it the way you'd introduce yourself to someone you're happy to meet."],
     ["hero.sticker", "line", "The little sticker on \"Kuti\"", "Your qualification, as short as it gets."],
     ["hero.cta", "line", "The main button", "A few words that send people to your projects."],
+    ["hero.notes", "list", "Hidden notes in the banner (seen under the mouse's light)", "Up to 7 short handwritten-style notes, one per line, in order: top middle, upper right, middle, lower right, bottom middle, top left corner, bottom right corner."],
     ["marquee", "list", "The scrolling sage band", "Short phrases, one per line. Slogans, skills, places, things you'd shout about."],
   ]},
   { group: "The foundations", fields: [
@@ -115,8 +116,9 @@ export async function readFields() {
       let current;
       if (kind === "list") {
         const track = home.match(new RegExp(`data-copy-list="${key}"[^>]*>([\\s\\S]*?)</div>`))?.[1] ?? "";
-        const items = [...track.matchAll(/<span>([\s\S]*?)<\/span>/g)].map((m) => tidy(m[1]));
-        current = items.slice(0, items.length / 2); // the band repeats once for a seamless loop
+        const items = [...track.matchAll(/<span(?: style="[^"]*")?>([\s\S]*?)<\/span>/g)].map((m) => tidy(m[1]));
+        // the marquee band repeats once for a seamless loop
+        current = key === "marquee" ? items.slice(0, items.length / 2) : items;
       } else {
         const [el] = elements(home, key);
         if (!el) throw new Error(`index.html has no data-copy="${key}"`);
@@ -175,7 +177,14 @@ export async function applyFields(values) {
     if (!value.length) { skipped.push(`${key} (empty)`); continue; }
     if (JSON.stringify(value) === JSON.stringify(field.current)) continue;
 
-    if (key === "marquee") {
+    if (key === "hero.notes") {
+      // keep each note's place on the banner; only the words change, and unused places are dropped
+      let n = 0;
+      home = home.replace(/(data-copy-list="hero\.notes"[^>]*>)([\s\S]*?)(<\/div>)/, (_, open, inner, close) =>
+        open + inner.replace(/<span( style="[^"]*")>[\s\S]*?<\/span>/g, (m, style) =>
+          n < value.length ? `<span${style}>${encode(value[n++])}</span>` : "") + close);
+      if (value.length > n) skipped.push(`hero.notes (only ${n} places, so the last ${value.length - n} were left out)`);
+    } else if (key === "marquee") {
       const run = value.map((t) => `<span>${encode(t)}</span><span class="marquee__sep">✦</span>`).join("");
       home = home.replace(/(data-copy-list="marquee"[^>]*>)[\s\S]*?(<\/div>)/, `$1${run}${run}$2`);
     } else if (/^(meta|hero|foundations|work|log|about|contact)\./.test(key)) {

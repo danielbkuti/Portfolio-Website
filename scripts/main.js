@@ -3,6 +3,7 @@ import { journey } from "../content/journey.js";
 import { initField } from "./field.js";
 import { initClock } from "./clock.js";
 import { initMotion } from "./motion.js";
+import { layBricks, initHandoff, initDepth } from "./hero.js";
 
 const SITE = {
   timeZone: "Africa/Lagos", // undefined would show the visitor's own time
@@ -58,9 +59,15 @@ initMotion();
 // The name joke: the page says Tirenioluwa until "Pronunciation help" swaps every
 // [data-name] to Daniel. The choice lasts for the visit, across pages.
 const NAMES = { full: "Tirenioluwa", easy: "Daniel" };
-function setName(easy) {
+// The banner's first name is laid as bricks (scripts/hero.js); every other [data-name] is plain text.
+const heroName = document.querySelector(".hero__title [data-name]");
+if (heroName) heroName.parentElement.classList.add("has-bricks");
+function setName(easy, kind = "drop") {
   const name = easy ? NAMES.easy : NAMES.full;
-  document.querySelectorAll("[data-name]").forEach((el) => { el.textContent = name; });
+  document.querySelectorAll("[data-name]").forEach((el) => {
+    if (el === heroName) layBricks(el, name, kind);
+    else el.textContent = name;
+  });
   document.querySelectorAll("[data-name-alt]").forEach((el) => {
     el.alt = el.alt.replace(/Tirenioluwa|Daniel/, name);
   });
@@ -73,8 +80,11 @@ try { easyName = sessionStorage.getItem("name") === "easy"; } catch {}
 setName(easyName);
 document.querySelectorAll("[data-name-toggle]").forEach((b) => b.addEventListener("click", () => {
   easyName = !easyName;
-  setName(easyName);
+  setName(easyName, "flip");
 }));
+initHandoff();
+const heroPanel = document.querySelector(".hero__panel");
+if (heroPanel) initDepth(heroPanel);
 
 const field = document.querySelector(".hero__field");
 if (field) initField(field);
