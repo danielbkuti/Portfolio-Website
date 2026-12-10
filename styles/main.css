@@ -8,7 +8,6 @@
 .index__meta,
 .index__num,
 .about__facts dt,
-.hero__hint,
 .contact__fine {
   font-family: var(--font-mono);
   font-size: var(--step--1);
@@ -173,27 +172,137 @@
 }
 .hero__inner a { pointer-events: auto; }
 .hero__inner .eyebrow { justify-self: start; }
-.hero__inner .eyebrow.chip { background: var(--violet); color: var(--on-violet); --line: var(--on-primary); border-color: var(--on-primary); box-shadow: 3px 3px 0 var(--on-primary); }
+.hero__inner .eyebrow.chip { --line: var(--on-primary); background: var(--sol); color: #ffffff; }
 .hero__title {
   font-size: var(--step-4);
   font-weight: 900;
   line-height: 0.92;
   letter-spacing: -0.045em;
 }
-.hero__title span { display: block; }
+.hero__title > span { display: block; }
 .hero__title em {
   font-style: normal;
   display: inline-block;
   padding: 0 0.12em 0.04em;
   margin-top: 0.06em;
   background: var(--secondary);
-  color: var(--on-secondary);
+  color: #ffffff;             /* white on sage: about 4:1, fine for text this large */
+  /* Dark outline round the letters, drawn behind the fill so the white keeps its weight */
+  -webkit-text-stroke: 0.06em var(--on-primary);
+  paint-order: stroke fill;
   border: var(--border) solid var(--on-primary);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   --line: var(--on-primary);
   transform: rotate(-2deg);
 }
+/* ---------- The degree sticker: a small "BSc" stuck on the corner of "Kuti" ---------- */
+.hero__title em { position: relative; }
+.sticker {
+  position: absolute;
+  right: -1.9em;
+  bottom: -0.75em;
+  z-index: 2;
+  padding: 0.15rem 0.45rem 0.2rem;
+  /* the print: navy, with a white die-cut rim and a thin cut line round it */
+  background: var(--on-primary);
+  color: #b6cdab;              /* fixed sage tint: the print is navy in both colour schemes */
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+  outline: 1.5px solid var(--on-primary);
+  box-shadow: 2px 3px 0 rgba(10, 31, 58, 0.35);
+  -webkit-text-stroke: 0;
+  font-family: var(--font-sans);
+  font-size: max(0.7rem, 0.15em); /* scales with "Kuti", so it covers the same sliver of the i */
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  rotate: 8deg;
+  pointer-events: auto;
+  cursor: default;
+  transition: rotate var(--t-base) var(--ease), scale var(--t-base) var(--ease);
+  animation: slap 380ms cubic-bezier(0.3, 1.5, 0.5, 1) 650ms backwards;
+}
+/* the peeling corner: a folded-back flap of white backing at the bottom right */
+.sticker::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 9px;
+  height: 9px;
+  background: linear-gradient(135deg, #e7eef5 0 50%, transparent 50%);
+  border-top-left-radius: 3px;
+  box-shadow: -1px -1px 2px rgba(10, 31, 58, 0.25);
+  transition: width var(--t-base) var(--ease), height var(--t-base) var(--ease);
+}
+.sticker:hover { rotate: 2deg; scale: 1.1; }
+.sticker:hover::after { width: 13px; height: 13px; }
+@keyframes slap {
+  0%   { opacity: 0; scale: 2; rotate: -12deg; }
+  60%  { opacity: 1; }
+  100% { scale: 1; rotate: 8deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker { animation: none; transition: none; }
+}
+/* On phones the sticker can't shrink as far as "Kuti" does, so it sits a little further out */
+@media (max-width: 720px) {
+  .sticker { right: -1.4em; bottom: -1em; }
+}
+
+/* The name joke: a "Pronunciation help" button beside the first name */
+.hero__name {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+/* A small slide switch: off = white, on = slides right and turns green */
+.name-help {
+  display: none;               /* needs JavaScript to work, so it only shows with it */
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--on-primary);
+}
+.js .name-help { display: inline-flex; pointer-events: auto; }  /* the hero text lets the pointer through to the line field */
+.name-help__track {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  background: #ffffff;
+  border: 2px solid var(--on-primary);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--on-primary);
+  transition: background var(--t-fast) var(--ease);
+}
+.name-help__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: var(--on-primary);
+  border-radius: 50%;
+  transition: transform var(--t-fast) var(--ease);
+}
+.name-help[aria-checked="true"] .name-help__track { background: var(--secondary); }
+.name-help[aria-checked="true"] .name-help__thumb { transform: translateX(18px); }
+.name-help:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.name-help:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .name-help__track, .name-help__thumb { transition: none; }
+}
+/* A returning visitor who asked for help: hide the long name until the script swaps it */
+.name-swap [data-name] { visibility: hidden; }
+
 .hero__lede {
   max-width: 36ch;
   font-size: var(--step-1);
@@ -211,24 +320,17 @@
 .hero__panel .btn { --line: var(--on-primary); }
 .hero__panel .btn:not(.btn--primary) { background: #ffffff; color: var(--on-primary); }
 
-.hero__hint {
-  position: absolute;
-  right: clamp(var(--s-6), 5vw, var(--s-16));
-  top: clamp(var(--s-6), 5vw, var(--s-16));
-  --line: var(--on-primary);
-  background: #ffffff;
-  color: var(--on-primary);
-}
-
 /* Entrance: once on load, then still */
-.hero__title span,
+.hero__title > span,
 .hero__lede,
-.hero .eyebrow {
+.hero .eyebrow,
+.hero__name .name-help {
   animation: rise var(--t-slow) var(--ease) both;
 }
 .hero .eyebrow { animation-delay: 60ms; }
-.hero__title span:nth-child(1) { animation-delay: 120ms; }
-.hero__title span:nth-child(2) { animation-delay: 180ms; }
+.hero__name .name-help { animation-delay: 240ms; }
+.hero__title > span:nth-child(1) { animation-delay: 120ms; }
+.hero__title > span:nth-child(2) { animation-delay: 180ms; }
 .hero__lede { animation-delay: 260ms; }
 
 @keyframes rise {
@@ -424,16 +526,18 @@
   border: var(--border) solid var(--line);
   border-radius: calc(var(--radius) * 2);
   box-shadow: var(--shadow-lg);
+  container-type: inline-size;
 }
 .contact .eyebrow { color: var(--on-secondary); }
 .contact__mail {
   justify-self: start;
-  font-size: clamp(2rem, 1rem + 4.6vw, 5.5rem);
+  /* One line: the address is about 14em wide, so 6.8% of the card width fits it */
+  font-size: min(5.5rem, 6.8cqi);
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 1;
   color: var(--on-secondary);
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.12em;
@@ -445,7 +549,7 @@
 .contact__fine { color: var(--on-secondary); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__title span, .hero__lede, .hero .eyebrow, .hero__actions { animation: none; }
+  .hero__title > span, .hero__lede, .hero .eyebrow, .hero__actions { animation: none; }
   .btn, .index__link { transition: none; }
 }
 
@@ -500,7 +604,6 @@
   .bar__name { min-height: 44px; }
   .hero { padding-block: var(--s-6) var(--s-8); }
   .hero__panel { min-height: calc(100svh - 72px - var(--s-16)); }
-  .hero__hint { display: none; }
   .hero__photo {
     width: 100%;
     object-position: 60% 15%;
@@ -550,9 +653,12 @@ section[id], footer[id] { scroll-margin-top: 80px; }
   counter-increment: stone;
   position: relative;
   display: grid;
+  /* one column that never grows past the card, so long words can't push it wider */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--s-3);
   padding: var(--s-6);
+  container-type: inline-size;
   background: var(--card);
   border: var(--border) solid var(--line);
   border-radius: var(--radius);
@@ -590,12 +696,14 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 .stone:nth-child(3) .stone__letter { background: var(--tile-3); color: var(--on-tile-3); }
 .stone:nth-child(4) .stone__letter { background: var(--tile-4); color: var(--on-tile-4); }
 .stone__name {
-  font-size: var(--step-2);
+  /* shrinks with the card so the longest word ("Consistency") always fits */
+  font-size: min(var(--step-2), 14cqi);
   font-weight: 900;
   letter-spacing: -0.035em;
   line-height: 1;
 }
 .stone__ask {
+  overflow-wrap: anywhere;
   padding: var(--s-3) var(--s-4);
   border: 2px solid var(--line);
   border-radius: var(--radius);
@@ -708,4 +816,278 @@ section[id], footer[id] { scroll-margin-top: 80px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stone { transition: none; }
+}
+
+/* ---------- Project pages: /work/<slug>/ (generated by scripts/build-projects.mjs) ---------- */
+.project__head {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-6);
+  padding-bottom: var(--s-8);
+}
+.project__back {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.project__back:hover { text-decoration-thickness: 3px; }
+.project__head .eyebrow.chip { color: var(--ink); }
+.project__title {
+  font-size: clamp(2.75rem, 1.5rem + 6vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+.project__summary { max-width: 60ch; font-size: var(--step-1); color: var(--muted); font-weight: 500; }
+.project__head .index__tags { padding-top: 0; }
+.project__links { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+.project__body { padding-top: var(--s-8); }
+.project__source { text-decoration: underline; text-underline-offset: 0.25em; overflow-wrap: anywhere; }
+.project__private {
+  max-width: 60ch;
+  padding: var(--s-6);
+  border: var(--border) dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+.project__next { padding-top: 0; }
+.project__next .index__link { grid-template-rows: auto; }
+
+/* README content, as GitHub renders it */
+.readme {
+  max-width: 78ch;
+  padding: clamp(var(--s-6), 4vw, var(--s-12));
+  background: var(--card);
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+.readme > * + * { margin-top: var(--s-4); }
+.readme :is(h3, h4, h5, h6) {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: var(--s-12);
+  scroll-margin-top: 96px;
+}
+.readme > :first-child,
+.readme > .markdown-heading:first-child :is(h3, h4) { margin-top: 0; }
+.readme .markdown-heading + * { margin-top: var(--s-4); }
+.readme h3 { font-size: var(--step-2); }
+.readme h4 { font-size: var(--step-1); }
+.readme :is(h5, h6) { font-size: var(--step-0); }
+.readme :is(p, li) { color: var(--muted); }
+.readme strong { color: var(--ink); }
+.readme a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--secondary); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.readme a:hover { text-decoration-thickness: 4px; }
+.readme ul, .readme ol { padding-left: 1.4em; }
+.readme ul { list-style: square; }
+.readme ol { list-style: decimal; }
+.readme li + li { margin-top: var(--s-2); }
+.readme li::marker { color: var(--ink); }
+.readme img { display: inline-block; height: auto; border-radius: 4px; }
+.readme p[align="center"] { text-align: center; }
+.readme p[align="center"] img { display: inline-block; }
+.readme hr { height: 0; border: 0; border-top: 2px dashed var(--line); margin-block: var(--s-12); }
+.readme blockquote {
+  padding: var(--s-4) var(--s-6);
+  border-left: 6px solid var(--secondary);
+  background: var(--paper);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.readme code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+}
+.readme .highlight, .readme pre { position: relative; }
+.readme pre {
+  overflow-x: auto;
+  padding: var(--s-4) var(--s-6);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+.readme pre code { padding: 0; background: none; border: 0; font-size: inherit; }
+.readme pre span { color: inherit !important; }  /* GitHub's syntax colours clash with the palette */
+.readme .markdown-heading { position: relative; }
+.readme clipboard-copy, .readme .zeroclipboard-container { display: none; }
+.readme table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+.readme :is(th, td) { padding: var(--s-2) var(--s-3); border: 2px solid var(--line); text-align: left; vertical-align: top; }
+.readme th { background: var(--primary); color: var(--on-primary); font-weight: 800; }
+.readme td img { max-width: 220px; }
+
+@media (max-width: 640px) {
+  .readme { padding: var(--s-4); box-shadow: var(--shadow-sm); }
+  .readme pre { margin-inline: calc(var(--s-4) * -1); border-radius: 0; border-inline: 0; box-shadow: none; }
+}
+.readme + .project__private { margin-top: var(--s-8); }
+
+/* ==========================================================================
+   Motion: heading wipe, blocks dropping in, the build log drawing itself,
+   the marquee band and page transitions. Scroll effects only run under
+   html.motion, which scripts/motion.js adds unless reduced motion is on.
+   ========================================================================== */
+
+/* ---------- Section headings: a sage bar sweeps across and uncovers the words ---------- */
+.section__title { position: relative; background-repeat: no-repeat; background-size: 100% 100%; }
+.motion .section__title::after {
+  content: "";
+  position: absolute;
+  inset: -0.08em -0.12em;
+  background: var(--secondary);
+  border: var(--border) solid var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.motion .section__title:not(.is-in) { color: transparent; background-size: 0 100%; }
+.motion .section__title.is-in { animation: title-show 760ms steps(1, end) backwards; }
+.motion .section__title.is-in::after { animation: title-wipe 760ms var(--ease) both; }
+@keyframes title-wipe {
+  0%   { transform: scaleX(0); transform-origin: left; }
+  45%  { transform: scaleX(1); transform-origin: left; }
+  55%  { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+@keyframes title-show {
+  0%, 50% { color: transparent; background-size: 0 100%; }
+}
+
+/* ---------- Blocks: each card falls a short way, lands hard, then its shadow sets ---------- */
+.motion :is(.index__row, .stone):not(.is-in) { opacity: 0; }
+/* the card itself animates (it carries the shadow); --i comes from motion.js */
+.motion .index__row.is-in .index__link,
+.motion .stone.is-in {
+  animation:
+    block-drop 520ms cubic-bezier(0.55, 0, 1, 0.45) calc(var(--i, 0) * 110ms) backwards,
+    block-set 220ms var(--ease) calc(var(--i, 0) * 110ms + 500ms) backwards;
+}
+@keyframes block-drop {
+  0%   { opacity: 0; transform: translateY(-56px); }
+  30%  { opacity: 1; }
+  82%  { transform: translateY(0); }
+  90%  { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+@keyframes block-set {
+  from { box-shadow: 0 0 0 var(--line); }
+}
+
+/* ---------- Build log: a spine that grows with scroll, a dot stamped at each entry ---------- */
+.log { --spine-x: calc(11rem + var(--s-6) / 2); --progress: 1; }
+.log::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: var(--spine-end, 0px);
+  left: calc(var(--spine-x) - 1.5px);
+  width: 3px;
+  background: var(--line);
+  transform: scaleY(var(--progress));
+  transform-origin: top;
+}
+.log__entry { position: relative; }
+.log__entry::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--s-6) + 0.1em);
+  left: calc(var(--spine-x) - 9px);
+  width: 18px;
+  height: 18px;
+  background: var(--secondary);
+  border: var(--border) solid var(--line);
+  border-radius: 50%;
+  z-index: 1;
+}
+.log__entry.is-planned::before { background: var(--paper); border-style: dashed; }
+.motion .log { --progress: 0; }
+.motion .log__entry:not(.is-in)::before { transform: scale(0); }
+.motion .log__entry:not(.is-in) .log__card { opacity: 0; transform: translateX(24px); }
+.motion .log__entry.is-in::before { animation: stamp 360ms var(--ease) backwards; }
+.motion .log__entry.is-in .log__card { animation: slide-in 420ms var(--ease) 80ms backwards; }
+@keyframes stamp {
+  0%   { transform: scale(0); }
+  60%  { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+}
+/* The log's cards sit to the right of the spine; leave room for it */
+.log__card { margin-left: calc(var(--s-6) / 2); }
+@media (max-width: 720px) {
+  .log { --spine-x: 9px; padding-left: calc(var(--s-6) + 6px); }
+  .log__entry::before { left: calc(-1 * (var(--s-6) + 6px)); top: 0.1em; }
+  .log__card { margin-left: 0; }
+}
+
+/* ---------- Marquee: a tilted band of slogans between the hero and the work ---------- */
+.marquee {
+  overflow-x: clip;
+  padding-block: var(--s-6);
+}
+.marquee__band {
+  width: 106%;
+  margin-left: -3%;
+  rotate: -1.5deg;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-block: var(--border) solid var(--line);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  gap: var(--s-6);
+  padding: var(--s-3) 0;
+  font-weight: 900;
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: marquee 38s linear infinite;
+}
+.marquee__track > span { flex: none; }
+.marquee__sep { color: var(--on-primary); opacity: 0.55; }
+.marquee__band:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - var(--s-6) / 2)); }
+}
+
+/* ---------- Page transitions: the clicked project title grows into its page heading ---------- */
+@view-transition { navigation: auto; }
+.bar { view-transition-name: bar; }
+::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation: 200ms ease both vt-out; }
+::view-transition-new(root) { animation: 320ms var(--ease) 60ms both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; padding-inline: var(--gutter); }
+  .marquee__track > span:nth-child(n + 17) { display: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

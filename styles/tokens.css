@@ -24,9 +24,12 @@
   --on-secondary: #050d1a;
   --signal: var(--secondary);
 
-  /* Violet: used once, on the hero badge and the third foundation tile */
-  --violet: #7d3a9a;
+  /* Violet (now brown): the third foundation tile */
+  --violet: #2f5a3a;
   --on-violet: #fbe6ef;
+
+  /* Sol: LA Rams gold, on the hero badge (navy text on it 8:1) */
+  --sol: #2f5a3a;
 
   /* Status and the four foundation tiles */
   --status: #2f5fd0;

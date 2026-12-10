@@ -2,6 +2,7 @@ import { projects } from "../content/projects.js";
 import { journey } from "../content/journey.js";
 import { initField } from "./field.js";
 import { initClock } from "./clock.js";
+import { initMotion } from "./motion.js";
 
 const SITE = {
   timeZone: "Africa/Lagos", // undefined would show the visitor's own time
@@ -13,18 +14,22 @@ function renderIndex(list) {
   const count = document.querySelector("[data-count]");
   if (!ol) return;
 
-  ol.innerHTML = list.map((p, i) => `
+  // Built projects open their own page (/work/<slug>/, made by scripts/build-projects.mjs)
+  ol.innerHTML = list.map((p, i) => {
+    const href = p.slug ? `/work/${p.slug}/` : null;
+    return `
     <li class="index__row${p.planned ? " is-planned" : ""}">
-      <${p.href ? "a" : "div"} class="index__link"${p.href ? ` href="${p.href}" target="_blank" rel="noopener"` : ' tabindex="0"'}>
+      <${href ? "a" : "div"} class="index__link"${href ? ` href="${href}"` : ' tabindex="0"'}>
         <span class="index__num">${p.planned ? "+" : String(i + 1).padStart(2, "0")}</span>
-        <span class="index__title">${p.title}</span>
+        <span class="index__title"${p.slug ? ` style="view-transition-name: project-${p.slug}"` : ""}>${p.title}</span>
         <span class="index__meta"><span>${p.role}</span><span>${p.year}</span></span>
         <div class="index__detail">
           <p>${p.summary}</p>
           <ul class="index__tags">${p.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
         </div>
-      </${p.href ? "a" : "div"}>
-    </li>`).join("");
+      </${href ? "a" : "div"}>
+    </li>`;
+  }).join("");
 
   const built = list.filter((p) => !p.planned).length;
   if (count) count.textContent = `${String(built).padStart(2, "0")} blocks laid`;
@@ -48,6 +53,28 @@ function renderLog(list) {
 
 renderIndex(projects);
 renderLog(journey);
+initMotion();
+
+// The name joke: the page says Tirenioluwa until "Pronunciation help" swaps every
+// [data-name] to Daniel. The choice lasts for the visit, across pages.
+const NAMES = { full: "Tirenioluwa", easy: "Daniel" };
+function setName(easy) {
+  const name = easy ? NAMES.easy : NAMES.full;
+  document.querySelectorAll("[data-name]").forEach((el) => { el.textContent = name; });
+  document.querySelectorAll("[data-name-alt]").forEach((el) => {
+    el.alt = el.alt.replace(/Tirenioluwa|Daniel/, name);
+  });
+  document.querySelectorAll("[data-name-toggle]").forEach((b) => b.setAttribute("aria-checked", String(easy)));
+  try { easy ? sessionStorage.setItem("name", "easy") : sessionStorage.removeItem("name"); } catch {}
+  document.documentElement.classList.remove("name-swap");
+}
+let easyName = false;
+try { easyName = sessionStorage.getItem("name") === "easy"; } catch {}
+setName(easyName);
+document.querySelectorAll("[data-name-toggle]").forEach((b) => b.addEventListener("click", () => {
+  easyName = !easyName;
+  setName(easyName);
+}));
 
 const field = document.querySelector(".hero__field");
 if (field) initField(field);
